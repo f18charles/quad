@@ -4,26 +4,13 @@ import (
 	"fmt"
 )
 
-// Write a function QuadB that prints a valid rectangle of width x and of height y.
-
-// The function must draw the rectangles as in the examples.
-
-// If x and y are positive numbers, the program should print the rectangles as seen in the examples, otherwise, the function should print nothing.
-
-// $ go run .
-// /***\
-// *   *
-// \***/
-// $
-
 func QuadB(x, y int) {
-	// checking if x and y are positive
-	if x > 0 || y > 0 {
-
-		// for loop for the rows(height)
+	// Checking if x and y are positive
+	if x > 0 && y > 0 {
+		// Loop for each row (height)
 		for i := 0; i < y; i++ {
 
-			// top
+			// Print the top row (first row)
 			if i == 0 {
 				for j := 0; j < x; j++ {
 					if j == 0 {
@@ -34,21 +21,19 @@ func QuadB(x, y int) {
 						fmt.Print("*")
 					}
 				}
-				//bottom
-			} else if i == y-1 {
+			} else if i == y-1 { // Print the bottom row (last row)
 				for j := 0; j < x; j++ {
-					if j == x-1 {
+					if j == 0 {
 						fmt.Print("\\")
-					} else if j == 0 {
+					} else if j == x-1 {
 						fmt.Print("/")
 					} else {
 						fmt.Print("*")
 					}
 				}
-				// middle portion: sides and center space
-			} else {
-				for k := 0; k < x; k++ {
-					if k == 0 || k == x-1 {
+			} else { // Print the middle rows
+				for j := 0; j < x; j++ {
+					if j == 0 || j == x-1 {
 						fmt.Print("*")
 					} else {
 						fmt.Print(" ")
@@ -56,11 +41,11 @@ func QuadB(x, y int) {
 				}
 			}
 
+			// Move to the next line after each row is printed
 			fmt.Println()
 		}
-
 	} else {
-		// prints nothing for invalid values
+		// If x or y is not positive, do nothing
 		return
 	}
 }
